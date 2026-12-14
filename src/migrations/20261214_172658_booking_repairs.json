@@ -890,6 +890,88 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.clinics_what_to_bring": {
+      "name": "clinics_what_to_bring",
+      "schema": "",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "varchar",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "item": {
+          "name": "item",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "clinics_what_to_bring_order_idx": {
+          "name": "clinics_what_to_bring_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "clinics_what_to_bring_parent_id_idx": {
+          "name": "clinics_what_to_bring_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "clinics_what_to_bring_parent_id_fk": {
+          "name": "clinics_what_to_bring_parent_id_fk",
+          "tableFrom": "clinics_what_to_bring",
+          "tableTo": "clinics",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.clinics": {
       "name": "clinics",
       "schema": "",
@@ -2841,6 +2923,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "f8c4e57f-ecaa-4c08-8726-42e7fbf0cf86",
+  "id": "f25e472c-7bf8-4193-99b0-a268500ba5dc",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
