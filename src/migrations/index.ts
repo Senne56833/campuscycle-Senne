@@ -39,13 +39,13 @@ export const migrations = [
     name: '20261004_222941_members_area',
   },
   {
-    up: migration_20261214_155528_booking_repairs.up,
-    down: migration_20261214_155528_booking_repairs.down,
-    name: '20261214_155528_booking_repairs',
-  },
-  {
     up: migration_20261203_104130_what_to_bring.up,
     down: migration_20261203_104130_what_to_bring.down,
     name: '20261203_104130_what_to_bring',
+  },
+  {
+    up: migration_20261214_155528_booking_repairs.up,
+    down: migration_20261214_155528_booking_repairs.down,
+    name: '20261214_155528_booking_repairs',
   },
 ]
